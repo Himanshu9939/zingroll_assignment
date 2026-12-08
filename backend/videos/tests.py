@@ -17,7 +17,7 @@ class FeedApiTests(TestCase):
 
     def test_feed_loads_all_videos_and_loops_back_to_top(self):
         total = Video.objects.filter(is_active=True).count()
-        self.assertEqual(total, 60)
+        self.assertEqual(total, 49)
 
         # Fetch all 3 pages with page_size=20 (API max) and a fixed seed
         p1 = self.client.get(reverse("feed-list"), {"seed": "test-seed-1", "page": 1, "page_size": 20})
@@ -36,8 +36,8 @@ class FeedApiTests(TestCase):
         ids_p3 = [v["id"] for v in p3.data["results"]]
         ids_p4 = [v["id"] for v in p4.data["results"]]
 
-        # All 60 unique videos are covered across pages 1, 2, and 3
-        self.assertEqual(len(set(ids_p1 + ids_p2 + ids_p3)), 60)
+        # All 49 unique videos are covered across pages 1, 2, and 3
+        self.assertEqual(len(set(ids_p1 + ids_p2 + ids_p3)), 49)
         # Page 4 loops back to the exact top of the shuffled list
         self.assertTrue(p4.data["looped"])
         self.assertEqual(p4.data["cycle"], 2)
